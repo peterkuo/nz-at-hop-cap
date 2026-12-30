@@ -1,6 +1,6 @@
 {
-  "name": "nz-at-hop-cap",
-  "short_name": "nz-at-hop-cap",
+  "name": "Auckland AT HOP Fare Cap Calculator",
+  "short_name": "AT HOP Cap",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

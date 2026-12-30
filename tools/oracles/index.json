@@ -1,0 +1,811 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nz-at-hop-cap",
+  "cases": [
+    {
+      "id": "NZ-ATHOP-01-DEFAULT-2ZONE-5D-SAT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Adult-2Zone-490c-5000c-7DayCap"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone2",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "hopSingleCents": "490",
+        "adultSingleCents": "490",
+        "hopWeeklyCapCents": "5000",
+        "contactlessDailyCapCents": "2000",
+        "totalDaysPerWeek": "6",
+        "totalTripsPerWeek": "12",
+        "tripsToHitCap": "11",
+        "hopUncappedWeeklyCents": "5880",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "880",
+        "contactlessCappedDayCents": "980",
+        "contactlessDailyCapSavedWeeklyCents": "0",
+        "contactlessWeeklyCents": "5880",
+        "hopVsContactlessWeeklyDiffCents": "880",
+        "activeWeeksPerYear": "48",
+        "hopUncappedAnnualCents": "282240",
+        "hopCappedAnnualCents": "240000",
+        "hopCapSavedAnnualCents": "42240",
+        "contactlessAnnualCents": "282240",
+        "hopVsContactlessAnnualDiffCents": "42240",
+        "hopMonthlyEqCents": "20000",
+        "effectiveCostPerTripCents": "417",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "6 days * 2 trips = 12 trips * 490c = 5880c uncapped -> capped at 5000c (NZ$50.00) on trip #11 (ceil(5000/490))",
+        "Contactless has no 7-day cap (980c/day < 2000c daily cap -> 5880c/wk); AT HOP saves 880c/wk (NZ$422.40/yr over 48 wks)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-02-OUTER-4ZONE-COMMUTER",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Adult-4PlusZone-790c-5000c-7DayCap"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone4_plus",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "hopSingleCents": "790",
+        "totalDaysPerWeek": "5",
+        "totalTripsPerWeek": "10",
+        "tripsToHitCap": "7",
+        "hopUncappedWeeklyCents": "7900",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "2900",
+        "contactlessCappedDayCents": "1580",
+        "contactlessWeeklyCents": "7900",
+        "hopVsContactlessWeeklyDiffCents": "2900",
+        "hopCappedAnnualCents": "240000",
+        "contactlessAnnualCents": "379200",
+        "hopVsContactlessAnnualDiffCents": "139200",
+        "hopMonthlyEqCents": "20000",
+        "effectiveCostPerTripCents": "500",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "5 days * 2 trips * 790c = 7900c -> capped at 5000c on trip #7 (ceil(5000/790)); saves NZ$29.00/wk (NZ$1,392.00/yr)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-03-HYBRID-3D-BUS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Adult-2Zone-UnderCap-Tie"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone2",
+        "weekdayDays": "3",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "totalDaysPerWeek": "3",
+        "totalTripsPerWeek": "6",
+        "tripsToHitCap": "11",
+        "hopUncappedWeeklyCents": "2940",
+        "hopCappedWeeklyCents": "2940",
+        "hopCapSavedWeeklyCents": "0",
+        "contactlessWeeklyCents": "2940",
+        "hopVsContactlessWeeklyDiffCents": "0",
+        "hopCappedAnnualCents": "141120",
+        "hopMonthlyEqCents": "11760",
+        "effectiveCostPerTripCents": "490",
+        "verdictCode": "4"
+      },
+      "derivation": [
+        "3 days * 2 trips * 490c = 2940c (< 5000c cap); Adult AT HOP and Contactless tie at NZ$29.40/wk (verdictCode=4)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-04-TERTIARY-STUDENT-CONC",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Tertiary-2Zone-290c-vs-Contactless-Adult-490c"
+      ],
+      "input": {
+        "fareType": "tertiary",
+        "fareZone": "zone2",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "40"
+      },
+      "expected": {
+        "hopSingleCents": "290",
+        "adultSingleCents": "490",
+        "totalTripsPerWeek": "12",
+        "tripsToHitCap": "18",
+        "hopUncappedWeeklyCents": "3480",
+        "hopCappedWeeklyCents": "3480",
+        "hopCapSavedWeeklyCents": "0",
+        "contactlessWeeklyCents": "5880",
+        "hopVsContactlessWeeklyDiffCents": "2400",
+        "hopCappedAnnualCents": "139200",
+        "contactlessAnnualCents": "235200",
+        "hopVsContactlessAnnualDiffCents": "96000",
+        "hopMonthlyEqCents": "11600",
+        "effectiveCostPerTripCents": "290",
+        "verdictCode": "2"
+      },
+      "derivation": [
+        "Tertiary 2-Zone 290c * 12 = 3480c/wk (< 5000c cap) vs Contactless Adult-only 5880c/wk -> saves NZ$24.00/wk (NZ$960.00/yr over 40 wks)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-05-COMMUNITY-CONNECT-50PCT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-CommunityConnect-3Zone-325c"
+      ],
+      "input": {
+        "fareType": "community",
+        "fareZone": "zone3",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "hopSingleCents": "325",
+        "adultSingleCents": "650",
+        "tripsToHitCap": "16",
+        "hopUncappedWeeklyCents": "3250",
+        "hopCappedWeeklyCents": "3250",
+        "hopCapSavedWeeklyCents": "0",
+        "contactlessWeeklyCents": "6500",
+        "hopVsContactlessWeeklyDiffCents": "3250",
+        "hopCappedAnnualCents": "156000",
+        "contactlessAnnualCents": "312000",
+        "hopVsContactlessAnnualDiffCents": "156000",
+        "hopMonthlyEqCents": "13000",
+        "effectiveCostPerTripCents": "325",
+        "verdictCode": "2"
+      },
+      "derivation": [
+        "Community Connect 3-Zone 325c (50% off 650c) * 10 = 3250c/wk vs Contactless Adult 6500c/wk -> saves NZ$1,560.00/yr"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-06-1ZONE-ADULT-CAP-THRESHOLD",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Adult-1Zone-300c-17TripsCap"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone1",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "tripsPerDay": "3",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "hopSingleCents": "300",
+        "totalTripsPerWeek": "18",
+        "tripsToHitCap": "17",
+        "hopUncappedWeeklyCents": "5400",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "400",
+        "contactlessWeeklyCents": "5400",
+        "hopVsContactlessWeeklyDiffCents": "400",
+        "hopCappedAnnualCents": "240000",
+        "hopCapSavedAnnualCents": "19200",
+        "effectiveCostPerTripCents": "278",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "1-Zone Adult 300c: ceil(5000/300) = 17 trips to hit cap; 18 trips = 5400c -> capped at 5000c (5000/18 = 277.78 -> 278c/trip)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-07-3ZONE-ADULT-5D-CAP-HIT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Adult-3Zone-650c-8TripsCap"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone3",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "hopSingleCents": "650",
+        "totalTripsPerWeek": "10",
+        "tripsToHitCap": "8",
+        "hopUncappedWeeklyCents": "6500",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "1500",
+        "contactlessWeeklyCents": "6500",
+        "hopVsContactlessWeeklyDiffCents": "1500",
+        "hopCapSavedAnnualCents": "72000",
+        "effectiveCostPerTripCents": "500",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "3-Zone Adult 650c * 10 trips = 6500c -> capped at 5000c on trip #8; saves NZ$15.00/wk (NZ$720.00/yr)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-08-CONTACTLESS-DAILY-CAP-BEATS-HOP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Contactless-2000c-DailyCap-SingleDay"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone4_plus",
+        "weekdayDays": "1",
+        "weekendDays": "0",
+        "tripsPerDay": "4",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "totalDaysPerWeek": "1",
+        "totalTripsPerWeek": "4",
+        "hopUncappedWeeklyCents": "3160",
+        "hopCappedWeeklyCents": "3160",
+        "hopCapSavedWeeklyCents": "0",
+        "contactlessCappedDayCents": "2000",
+        "contactlessDailyCapSavedWeeklyCents": "1160",
+        "contactlessWeeklyCents": "2000",
+        "hopVsContactlessWeeklyDiffCents": "-1160",
+        "hopVsContactlessAnnualDiffCents": "-55680",
+        "effectiveCostPerTripCents": "790",
+        "verdictCode": "3"
+      },
+      "derivation": [
+        "1 heavy day (4 trips * 790c = 3160c): Contactless NZ$20 daily cap limits spend to 2000c, beating AT HOP (3160c, no daily cap) by NZ$11.60/wk (verdictCode=3)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-09-HEAVY-MULTI-DAY-HOP-BEATS-CONTACTLESS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Hop50-Beats-3xContactless20"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone4_plus",
+        "weekdayDays": "3",
+        "weekendDays": "0",
+        "tripsPerDay": "4",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "totalDaysPerWeek": "3",
+        "totalTripsPerWeek": "12",
+        "hopUncappedWeeklyCents": "9480",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "4480",
+        "contactlessCappedDayCents": "2000",
+        "contactlessDailyCapSavedWeeklyCents": "3480",
+        "contactlessWeeklyCents": "6000",
+        "hopVsContactlessWeeklyDiffCents": "1000",
+        "hopVsContactlessAnnualDiffCents": "48000",
+        "effectiveCostPerTripCents": "417",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "3 heavy days: Contactless hits 2000c/day * 3 = 6000c/wk, whereas AT HOP hits 5000c 7-day cap -> AT HOP wins by NZ$10.00/wk"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-10-TERTIARY-4ZONE-HITS-50-CAP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Tertiary-4PlusZone-475c-Hits50Cap"
+      ],
+      "input": {
+        "fareType": "tertiary",
+        "fareZone": "zone4_plus",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "40"
+      },
+      "expected": {
+        "hopSingleCents": "475",
+        "adultSingleCents": "790",
+        "totalTripsPerWeek": "12",
+        "tripsToHitCap": "11",
+        "hopUncappedWeeklyCents": "5700",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "700",
+        "contactlessWeeklyCents": "9480",
+        "hopVsContactlessWeeklyDiffCents": "4480",
+        "hopCappedAnnualCents": "200000",
+        "contactlessAnnualCents": "379200",
+        "hopVsContactlessAnnualDiffCents": "179200",
+        "effectiveCostPerTripCents": "417",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "Tertiary 4+ Zone 475c * 12 = 5700c -> capped at 5000c on trip #11; Contactless Adult 9480c/wk -> AT HOP saves NZ$44.80/wk (NZ$1,792.00/yr)"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-11-COMMUNITY-4ZONE-UNDER-CAP",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-CommunityConnect-4PlusZone-395c"
+      ],
+      "input": {
+        "fareType": "community",
+        "fareZone": "zone4_plus",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "hopSingleCents": "395",
+        "adultSingleCents": "790",
+        "tripsToHitCap": "13",
+        "hopUncappedWeeklyCents": "4740",
+        "hopCappedWeeklyCents": "4740",
+        "hopCapSavedWeeklyCents": "0",
+        "contactlessWeeklyCents": "9480",
+        "hopVsContactlessWeeklyDiffCents": "4740",
+        "hopCappedAnnualCents": "227520",
+        "effectiveCostPerTripCents": "395",
+        "verdictCode": "2"
+      },
+      "derivation": [
+        "Community Connect 4+ Zone 395c * 12 = 4740c (< 5000c cap, needs 13 trips); saves exactly 50% vs Contactless Adult 9480c/wk"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-12-ZERO-TRAVEL-DAYS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-Zero-Travel-Guard"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone2",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "48"
+      },
+      "expected": {
+        "totalDaysPerWeek": "0",
+        "totalTripsPerWeek": "0",
+        "hopUncappedWeeklyCents": "0",
+        "hopCappedWeeklyCents": "0",
+        "contactlessWeeklyCents": "0",
+        "hopCappedAnnualCents": "0",
+        "hopMonthlyEqCents": "0",
+        "effectiveCostPerTripCents": "0",
+        "verdictCode": "0"
+      },
+      "derivation": [
+        "Zero travel days yields NZ$0.00 weekly/annual spend and NZ$0.00 effective cost per trip without divide-by-zero"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-13-FULL-7DAY-4ZONE-MAX-SAVINGS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-Full-7Day-Max-Savings"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone4_plus",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "6",
+        "activeWeeksPerYear": "52"
+      },
+      "expected": {
+        "totalDaysPerWeek": "7",
+        "totalTripsPerWeek": "42",
+        "tripsToHitCap": "7",
+        "hopUncappedWeeklyCents": "33180",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "28180",
+        "contactlessCappedDayCents": "2000",
+        "contactlessDailyCapSavedWeeklyCents": "19180",
+        "contactlessWeeklyCents": "14000",
+        "hopVsContactlessWeeklyDiffCents": "9000",
+        "hopCappedAnnualCents": "260000",
+        "contactlessAnnualCents": "728000",
+        "hopVsContactlessAnnualDiffCents": "468000",
+        "effectiveCostPerTripCents": "119",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "7 days * 6 trips * 790c = 33180c -> AT HOP 5000c vs Contactless 7*2000c = 14000c; 5000/42 = 119.05 -> 119c/trip"
+      ]
+    },
+    {
+      "id": "NZ-ATHOP-14-SINGLE-ACTIVE-WEEK-VISITOR",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "nz-auk-athop-2026",
+      "sourceRefs": [
+        "AT-2026-02-01-1Week-Auckland-Visitor"
+      ],
+      "input": {
+        "fareType": "adult",
+        "fareZone": "zone3",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "tripsPerDay": "2",
+        "activeWeeksPerYear": "1"
+      },
+      "expected": {
+        "activeWeeksPerYear": "1",
+        "totalTripsPerWeek": "14",
+        "tripsToHitCap": "8",
+        "hopUncappedWeeklyCents": "9100",
+        "hopCappedWeeklyCents": "5000",
+        "hopCapSavedWeeklyCents": "4100",
+        "contactlessWeeklyCents": "9100",
+        "hopVsContactlessWeeklyDiffCents": "4100",
+        "hopCappedAnnualCents": "5000",
+        "hopMonthlyEqCents": "417",
+        "effectiveCostPerTripCents": "357",
+        "verdictCode": "1"
+      },
+      "derivation": [
+        "1-week Auckland visitor across 7 days * 2 trips (3-Zone 650c) pays NZ$50.00 on AT HOP vs NZ$91.00 Contactless (saves NZ$41.00)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "NZ-ATHOP-AMOUNT-001: Exact NZD cents parser (0.00..100000.00 NZD) rejecting grouping commas, sub-cent precision, and negative values",
+      "digits": 2,
+      "decimal": ".",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "10000000",
+      "grouped": [
+        "1,000.00",
+        null
+      ],
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "4.90",
+          490
+        ],
+        [
+          "20.00",
+          2000
+        ],
+        [
+          "50.00",
+          5000
+        ],
+        [
+          "4.905",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "weekdayDaysField": {
+        "basis": "NZ-ATHOP-FIELD-WEEKDAY-001: weekdayDays accepts 0..5 and retracts hopCappedWeeklyCents on empty, negative, fractional, or >5",
+        "field": "weekdayDays",
+        "outputId": "hopCappedWeeklyCents",
+        "valid": [
+          "5",
+          5000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "0",
+            980
+          ],
+          [
+            "4",
+            4900
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "NZ-ATHOP-FIELD-WEEKEND-001: weekendDays accepts 0..2 and retracts hopUncappedWeeklyCents on empty, negative, fractional, or >2",
+        "field": "weekendDays",
+        "outputId": "hopUncappedWeeklyCents",
+        "valid": [
+          "1",
+          5880
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "0",
+            4900
+          ],
+          [
+            "2",
+            6860
+          ]
+        ]
+      },
+      "tripsPerDayField": {
+        "basis": "NZ-ATHOP-FIELD-TRIPS-001: tripsPerDay accepts 1..6 and retracts contactlessWeeklyCents on empty, zero, negative, fractional, or >6",
+        "field": "tripsPerDay",
+        "outputId": "contactlessWeeklyCents",
+        "valid": [
+          "2",
+          5880
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ],
+          [
+            "7",
+            null
+          ],
+          [
+            "1",
+            2940
+          ],
+          [
+            "5",
+            12000
+          ]
+        ]
+      },
+      "activeWeeksField": {
+        "basis": "NZ-ATHOP-FIELD-WEEKS-001: activeWeeksPerYear accepts 1..52 and retracts hopCappedAnnualCents on empty, zero, negative, fractional, or >52",
+        "field": "activeWeeksPerYear",
+        "outputId": "hopCappedAnnualCents",
+        "valid": [
+          "48",
+          240000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "48.5",
+            null
+          ],
+          [
+            "53",
+            null
+          ],
+          [
+            "1",
+            5000
+          ],
+          [
+            "52",
+            260000
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "adult2ZoneCapTrigger": {
+        "basis": "NZ-ATHOP-BOUNDARY-CAP-5000: Adult 2-Zone (490c, 2 trips/day + 0 weekend) stays under cap at 5 weekdays (4900c) and hits NZ$50.00 cap at 5 weekdays + 1 weekend day (5000c)",
+        "field": "weekendDays",
+        "outputId": "hopCappedWeeklyCents",
+        "before": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone2",
+            "weekdayDays": "4",
+            "weekendDays": "0",
+            "tripsPerDay": "2",
+            "activeWeeksPerYear": "48"
+          },
+          3920
+        ],
+        "at": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone2",
+            "weekdayDays": "5",
+            "weekendDays": "0",
+            "tripsPerDay": "2",
+            "activeWeeksPerYear": "48"
+          },
+          4900
+        ],
+        "after": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone2",
+            "weekdayDays": "5",
+            "weekendDays": "1",
+            "tripsPerDay": "2",
+            "activeWeeksPerYear": "48"
+          },
+          5000
+        ]
+      },
+      "contactlessDailyCapTrigger": {
+        "basis": "NZ-ATHOP-BOUNDARY-CONTACTLESS-2000: Adult 4+ Zone (790c, 1 day) stays under NZ$20 daily cap at 2 trips (1580c) and clamps at 2000c at 3 trips (2370c -> 2000c) and 4 trips",
+        "field": "tripsPerDay",
+        "outputId": "contactlessCappedDayCents",
+        "before": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone4_plus",
+            "weekdayDays": "1",
+            "weekendDays": "0",
+            "tripsPerDay": "2",
+            "activeWeeksPerYear": "48"
+          },
+          1580
+        ],
+        "at": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone4_plus",
+            "weekdayDays": "1",
+            "weekendDays": "0",
+            "tripsPerDay": "3",
+            "activeWeeksPerYear": "48"
+          },
+          2000
+        ],
+        "after": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone4_plus",
+            "weekdayDays": "1",
+            "weekendDays": "0",
+            "tripsPerDay": "4",
+            "activeWeeksPerYear": "48"
+          },
+          2000
+        ]
+      },
+      "hopBeatsContactlessCrossOver": {
+        "basis": "NZ-ATHOP-BOUNDARY-CROSSOVER: Adult 4+ Zone 4 trips/day crosses from Contactless cheaper at 2 days (4000c vs 5000c -> -1000c) to AT HOP cheaper at 3 days (6000c vs 5000c -> +1000c)",
+        "field": "weekdayDays",
+        "outputId": "hopVsContactlessWeeklyDiffCents",
+        "before": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone4_plus",
+            "weekdayDays": "1",
+            "weekendDays": "0",
+            "tripsPerDay": "4",
+            "activeWeeksPerYear": "48"
+          },
+          -1160
+        ],
+        "at": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone4_plus",
+            "weekdayDays": "2",
+            "weekendDays": "0",
+            "tripsPerDay": "4",
+            "activeWeeksPerYear": "48"
+          },
+          -1000
+        ],
+        "after": [
+          {
+            "fareType": "adult",
+            "fareZone": "zone4_plus",
+            "weekdayDays": "3",
+            "weekendDays": "0",
+            "tripsPerDay": "4",
+            "activeWeeksPerYear": "48"
+          },
+          1000
+        ]
+      }
+    }
+  }
+}

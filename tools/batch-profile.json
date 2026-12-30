@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NZ-ATHOP-AMOUNT-001: Exact NZD cents parser (0.00..100000.00 NZD) rejecting grouping commas, sub-cent precision, and negative values",
+      "regional": true
+    },
+    "weekdayDaysField": {
+      "kind": "field",
+      "basis": "NZ-ATHOP-FIELD-WEEKDAY-001: weekdayDays accepts 0..5 and retracts hopCappedWeeklyCents on empty, negative, fractional, or >5",
+      "regional": true
+    },
+    "weekendDaysField": {
+      "kind": "field",
+      "basis": "NZ-ATHOP-FIELD-WEEKEND-001: weekendDays accepts 0..2 and retracts hopUncappedWeeklyCents on empty, negative, fractional, or >2",
+      "regional": true
+    },
+    "tripsPerDayField": {
+      "kind": "field",
+      "basis": "NZ-ATHOP-FIELD-TRIPS-001: tripsPerDay accepts 1..6 and retracts contactlessWeeklyCents on empty, zero, negative, fractional, or >6",
+      "regional": true
+    },
+    "activeWeeksField": {
+      "kind": "field",
+      "basis": "NZ-ATHOP-FIELD-WEEKS-001: activeWeeksPerYear accepts 1..52 and retracts hopCappedAnnualCents on empty, zero, negative, fractional, or >52",
+      "regional": true
+    },
+    "adult2ZoneCapTrigger": {
+      "kind": "boundary",
+      "basis": "NZ-ATHOP-BOUNDARY-CAP-5000: Adult 2-Zone (490c, 2 trips/day + 0 weekend) stays under cap at 5 weekdays (4900c) and hits NZ$50.00 cap at 5 weekdays + 1 weekend day (5000c)",
+      "regional": true
+    },
+    "contactlessDailyCapTrigger": {
+      "kind": "boundary",
+      "basis": "NZ-ATHOP-BOUNDARY-CONTACTLESS-2000: Adult 4+ Zone (790c, 1 day) stays under NZ$20 daily cap at 2 trips (1580c) and clamps at 2000c at 3 trips (2370c -> 2000c) and 4 trips",
+      "regional": true
+    },
+    "hopBeatsContactlessCrossOver": {
+      "kind": "boundary",
+      "basis": "NZ-ATHOP-BOUNDARY-CROSSOVER: Adult 4+ Zone 4 trips/day crosses from Contactless cheaper at 2 days (4000c vs 5000c -> -1000c) to AT HOP cheaper at 3 days (6000c vs 5000c -> +1000c)",
+      "regional": true
+    }
+  }
+}
